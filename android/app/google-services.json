@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "536002391414",
+    "project_id": "mis-lab3-212052",
+    "storage_bucket": "mis-lab3-212052.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:536002391414:android:5ef6f96c6204be50b7de57",
+        "android_client_info": {
+          "package_name": "com.meal.lab3"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAZhOx3zA8Bla5l6qSc-igUbMVwlSW3TSk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:536002391414:android:b674a9b39d030608b7de57",
+        "android_client_info": {
+          "package_name": "com.mealdb.lab3"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAZhOx3zA8Bla5l6qSc-igUbMVwlSW3TSk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

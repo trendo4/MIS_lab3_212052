@@ -3,6 +3,8 @@ import '../services/api_service.dart';
 import '../models/category.dart';
 import '../widgets/category_card.dart';
 import 'meal_detail_screen.dart';
+import 'favorites_screen.dart';
+import '../services/notification_service.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -22,6 +24,14 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     _load();
     _searchController.addListener(_onSearch);
+
+    // Пуш на локална нотификација кога HomeScreen се load-ира
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      NotificationService.showNotification(
+        'Рандом рецепт на денот',
+        'Кликни на иконата со shuffle за да видиш нов рандом рецепт!',
+      );
+    });
   }
 
   void _onSearch() {
@@ -60,7 +70,19 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('Categories'),
         actions: [
-          IconButton(onPressed: _showRandom, icon: const Icon(Icons.shuffle)),
+          IconButton(
+            icon: const Icon(Icons.favorite),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const FavoritesScreen()),
+              );
+            },
+          ),
+          IconButton(
+            onPressed: _showRandom,
+            icon: const Icon(Icons.shuffle),
+          ),
         ],
       ),
       body: _loading
@@ -71,7 +93,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   padding: const EdgeInsets.all(8.0),
                   child: TextField(
                     controller: _searchController,
-                    decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Search categories'),
+                    decoration: const InputDecoration(
+                      prefixIcon: Icon(Icons.search),
+                      hintText: 'Search categories',
+                    ),
                   ),
                 ),
                 Expanded(
